@@ -11,12 +11,23 @@ Judge (main Claude) orchestrates adversarial battle between two isolated subagen
 - **Red Agent**: attacker — URL only, no source code, no logs (black box)
 - **Blue Agent**: defender — full source code + log access, patches issues
 
-Three battle modes:
+Ten battle modes:
 | Mode | Red Team Attacks | Blue Team Fixes |
 |------|-----------------|-----------------|
 | `security` | HTTP exploits, injection, auth bypass | Code patches, input validation |
 | `design` | Lighthouse, axe-core, visual screenshot | CSS, component, a11y fixes |
-| `full` | Both above combined | Both above combined |
+| `crawling` | Bot spoofing, rapid scrape, honeypot probe | Anti-bot rules, honeypot trap, dynamic IP block |
+| `fraud` | Duplicate payment, negative amount, coupon abuse | Idempotency, server-side validation, velocity check |
+| `chaos` | Load spike, slow loris, large payload | Circuit breaker, connection limit, timeout |
+| `exception` | Null input, type confusion, boundary values, malformed JSON | Global handler, input validation, sanitized errors |
+| `concurrency` | Race conditions, double-spend, inventory race | Pessimistic lock, optimistic lock, atomic ops |
+| `network` | External API timeout simulation, retry storm, webhook abuse | Timeout config, circuit breaker, bulkhead |
+| `memory` | Large upload, SSE flood, session accumulate, cache poison | Stream I/O, connection limits, eviction policy |
+| `full` | All modes combined | All fixes combined |
+
+**Detailed Red/Blue prompts for all modes:** see `references/battle-modes.md`
+
+**Scheduled/Continuous mode**: Red uses `@Scheduled` or loop scripts to attack staging periodically. Blue monitors attack success rate in real-time and applies dynamic block rules. See "Scheduled Battle Mode" in `references/battle-modes.md`.
 
 Win condition (all modes): Red exhausts all attack vectors → **Blue wins**. Red exploits after blue patch → **Red wins**.
 
