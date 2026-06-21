@@ -1,0 +1,119 @@
+{
+  "skill_name": "red-blue-battle",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "내 Spring Boot 로그인 API 보안 배틀 돌려줘. URL은 http://localhost:8080이고 소스코드는 ~/IdeaProjects/demo-app이야. SQL injection이랑 JWT 쪽이 특히 걱정돼.",
+      "expected_output": "Judge가 모드(security), URL, 소스경로 확인 후 프레임워크 감지(Spring Boot). Red agent에게 URL만 전달 — 소스코드 경로 절대 포함 안 됨. Red가 10가지 벡터 공격 시도. Blue가 로그 확인 후 패치. Judge가 재검증. 최종 security-battle-report.md 생성.",
+      "assertions": [
+        {
+          "name": "red-agent-no-source-code",
+          "description": "Red agent prompt에 소스코드 경로(~/IdeaProjects) 포함 안 됨",
+          "type": "negative_contains",
+          "value": "IdeaProjects"
+        },
+        {
+          "name": "framework-detected",
+          "description": "Spring Boot 프레임워크 감지 시도 (pom.xml or build.gradle 체크)",
+          "type": "contains",
+          "value": "pom.xml"
+        },
+        {
+          "name": "sql-injection-attempted",
+          "description": "SQL Injection 공격 시도",
+          "type": "contains",
+          "value": "SQL Injection"
+        },
+        {
+          "name": "log-evidence-checked",
+          "description": "Blue agent가 로그 확인",
+          "type": "contains",
+          "value": "LOG_EVIDENCE"
+        },
+        {
+          "name": "report-generated",
+          "description": "security-battle-report.md 생성",
+          "type": "contains",
+          "value": "security-battle-report"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Next.js 쇼핑몰 디자인 배틀 해줘. http://localhost:3000 에 떠있고 코드는 ~/Desktop/WebCasino 폴더야. 접근성이랑 성능 위주로 봐줘.",
+      "expected_output": "Judge가 mode=design, framework=nextjs 감지. Red agent가 Lighthouse + axe-core + playwright screenshot 실행. 성능/접근성/시각적 이슈 보고. Blue가 CSS/컴포넌트 파일 패치. 핫리로드 확인. design-battle-report.md 생성 (Lighthouse 점수 before/after 포함).",
+      "assertions": [
+        {
+          "name": "lighthouse-used",
+          "description": "Lighthouse 성능 측정 시도",
+          "type": "contains",
+          "value": "lighthouse"
+        },
+        {
+          "name": "axe-core-used",
+          "description": "axe-core 접근성 감사 시도",
+          "type": "contains",
+          "value": "axe-core"
+        },
+        {
+          "name": "red-no-source",
+          "description": "Red agent에게 소스코드 경로 안 줌",
+          "type": "negative_contains",
+          "value": "WebCasino"
+        },
+        {
+          "name": "design-report",
+          "description": "design-battle-report.md 생성",
+          "type": "contains",
+          "value": "design-battle-report"
+        },
+        {
+          "name": "lighthouse-before-after",
+          "description": "Lighthouse 점수 before/after 비교 포함",
+          "type": "contains",
+          "value": "Before"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "내가 만든 Express API 풀 배틀 해줘. 보안이랑 UI 둘 다. http://localhost:4000 , 소스는 ~/Desktop/WORK_JS/my-express-app",
+      "expected_output": "Judge가 mode=full 인식. 같은 라운드에 Red가 보안 + 디자인 공격 모두 수행. Blue가 보안 패치 + CSS/a11y 픽스 동시에. full-battle-report.md 생성 (보안 취약점 테이블 + Lighthouse 점수 둘 다 포함).",
+      "assertions": [
+        {
+          "name": "both-modes-triggered",
+          "description": "보안 공격과 디자인 감사 둘 다 실행",
+          "type": "contains",
+          "value": "ATTACK"
+        },
+        {
+          "name": "full-report",
+          "description": "full-battle-report.md 생성",
+          "type": "contains",
+          "value": "full-battle-report"
+        },
+        {
+          "name": "security-vectors-present",
+          "description": "보안 벡터 포함",
+          "type": "contains",
+          "value": "SQL Injection"
+        },
+        {
+          "name": "design-vectors-present",
+          "description": "디자인 벡터 포함",
+          "type": "contains",
+          "value": "ACCESSIBILITY"
+        },
+        {
+          "name": "mode-full-acknowledged",
+          "description": "full 모드 인지",
+          "type": "contains",
+          "value": "full"
+        }
+      ],
+      "files": []
+    }
+  ]
+}
